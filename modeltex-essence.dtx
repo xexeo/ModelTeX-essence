@@ -16,8 +16,13 @@
 \usepackage{modeltex-essence}
 \usepackage{hyperref}
 \EnableCrossrefs
-\CodelineIndex
+\PageIndex
 \RecordChanges
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
+  {fontsize=\small,breaklines,breakanywhere,numbers=left,firstnumber=last,xleftmargin=2em}
+\DefineVerbatimEnvironment{modeltexmanualexample}{Verbatim}
+  {fontsize=\footnotesize,breaklines,breakanywhere,gobble=2}
 \begin{document}
   \DocInput{modeltex-essence.dtx}
   \PrintChanges
@@ -67,7 +72,7 @@
 % A diagram is an \texttt{essencediagram} environment. Elements are \cs{Essence}\meta{Element}\oarg{keys}\marg{id}\marg{text}; keys are \texttt{at=} and any TikZ key.
 % Relations are \oarg{keys}\marg{from}\marg{to}\marg{label} with the routing and arrow-text keys of \textsf{modeltex-base} and node ids with optional anchors (\texttt{req.south}).
 % \DescribeMacro{essencediagram}\DescribeMacro{\EssenceAlpha}\DescribeMacro{\EssenceWorkProduct}\DescribeMacro{\EssenceContains}\DescribeMacro{\EssenceState}\DescribeMacro{\EssenceSuccessor}
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % \begin{essencediagram}
 %   \EssenceAlpha[at={(0,0)}]{req}{Requirements}
 %   \EssenceWorkProduct[at={(5,0)}]{spec}{Specification}
@@ -76,7 +81,7 @@
 %   \EssenceState[at={(3.5,-3)}]{b}{Bounded}
 %   \EssenceSuccessor{a}{b}
 % \end{essencediagram}
-% \end{verbatim}
+% \end{modeltexmanualexample}
 % \DescribeMacro{\EssenceActivity}\DescribeMacro{\EssenceActivitySpace}\DescribeMacro{\EssenceCompetency}\DescribeMacro{\EssencePractice}
 % The name of alpha, competency and practice is written below the symbol, as allowed by the standard; the others carry it inside.
 %
@@ -84,20 +89,20 @@
 % \DescribeMacro{\EssenceStateCard}\DescribeMacro{\EssenceCheckpoint}
 % \cs{EssenceStateCard}\oarg{width}\marg{alpha}\marg{state}\marg{order, e.g.\ 2/6}\marg{checklist} prints the Alpha State Detail Card of clause 9.4.7.5:
 % the header has the alpha and the state, the body the checklist (\cs{EssenceCheckpoint}\marg{text}) and the footer the order of the state.
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % \EssenceStateCard{Requirements}{Bounded}{2/6}{
 %   \EssenceCheckpoint{Scope agreed}
 %   \EssenceCheckpoint{Stakeholders identified}}
-% \end{verbatim}
+% \end{modeltexmanualexample}
 %
 % \section{The TikZ language}
 % The styles \texttt{essence alpha}, \texttt{essence work product}, \texttt{essence activity}, \texttt{essence activity space}, \texttt{essence competency}, \texttt{essence state},
 % \texttt{essence practice} for nodes and \texttt{essence containment}, \texttt{essence successor}, \texttt{essence association}, \texttt{essence dependency} for edges can be used in plain TikZ:
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % \node[essence activity] (a) {Test the system};
 % \node[essence activity space, right=1cm of a] (s) {Specify};
 % \draw[essence successor] (a) -- (s);
-% \end{verbatim}
+% \end{modeltexmanualexample}
 %
 % \section{Examples}
 % \begin{enumerate}
@@ -115,7 +120,7 @@
 % \fi
 %
 % \subsection{Identification and dependencies}
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{modeltex-essence}[2026/12/19 v0.2.0 Essence (SEMAT) diagrams and cards with TikZ]
 \RequirePackage{modeltex-base}
@@ -123,12 +128,12 @@
 \usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,fit,calc,positioning}
 \definecolor{mtessenceaccent}{HTML}{7852A9}
 \definecolor{mtessencesoft}{HTML}{F2EBFA}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 %
 % \subsection{The TikZ language}
 % Shapes are drawn in a \texttt{path picture} over a node without outline, so that anchors stay those of the rectangle.
 % The cut corner of the work product measures 3\,mm; the activity pentagon has a 4\,mm point.
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \tikzset{
   essence node/.style={align=center,font=\small\bfseries,inner sep=3pt,minimum width=24mm,minimum height=11mm,text width=20mm},
   essence edge/.style={draw,thick},
@@ -157,18 +162,18 @@
   essence successor/.style={essence edge,-{Triangle[length=2.8mm,width=2.4mm]}},
   essence association/.style={essence edge,-},
   essence dependency/.style={essence edge,dashed,-{Straight Barb[length=2.8mm,width=3mm]}}}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 %
 % \subsection{The easy language}
 % \begin{environment}{essencediagram}
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \NewDocumentEnvironment{essencediagram}{O{}}
   {\begin{tikzpicture}[#1]\modeltexDefaultRoute{straight}}
   {\end{tikzpicture}}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % \end{environment}
 % Symbols with the name inside, and symbols with the name below (alpha, competency, practice).
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \newcommand\ess@below[4]{\modeltexMake{#1}{#2,label={[font=\small\bfseries,align=center,text width=28mm]below:{#4}}}{#3}{}}
 \NewDocumentCommand\EssenceState{O{} m m}{\modeltexMake{essence state}{#1}{#2}{#3}}
 \NewDocumentCommand\EssenceWorkProduct{O{} m m}{\modeltexMake{essence work product}{#1}{#2}{#3}}
@@ -177,18 +182,18 @@
 \NewDocumentCommand\EssenceAlpha{O{} m m}{\ess@below{essence alpha}{#1}{#2}{#3}}
 \NewDocumentCommand\EssenceCompetency{O{} m m}{\ess@below{essence competency}{#1}{#2}{#3}}
 \NewDocumentCommand\EssencePractice{O{} m m}{\ess@below{essence practice}{#1}{#2}{#3}}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % Relations are links of \textsf{modeltex-base}. In a containment the diamond is at the \emph{from} end (the super-alpha) and the label (the bounds) at the other end.
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \newcommand\mtessencelink[5][]{\begingroup\modeltexLabelReset\modeltexLink[style={#2},#1]{#3}{#4}{#5}\endgroup}
 \NewDocumentCommand\EssenceAssociation{O{} m m m}{\mtessencelink[#1]{essence association}{#2}{#3}{#4}}
 \NewDocumentCommand\EssenceSuccessor{O{} m m}{\mtessencelink[#1]{essence successor}{#2}{#3}{}}
 \NewDocumentCommand\EssenceContains{O{} m m m}{\mtessencelink[label pos=ne,#1]{essence containment}{#2}{#3}{#4}}
 \NewDocumentCommand\EssenceDepends{O{} m m m}{\mtessencelink[#1]{essence dependency}{#2}{#3}{#4}}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 %
 % \subsection{State cards}
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \NewDocumentCommand\EssenceStateCard{O{63mm} m m m m}{%
   \begingroup\setlength\fboxsep{0pt}\setlength\fboxrule{.8pt}%
   \fbox{\begin{minipage}{#1}
@@ -198,7 +203,7 @@
     \vskip4pt\hrule\vskip2pt\hspace*{4pt}\footnotesize #4\hfill\strut
   \end{minipage}}\endgroup}
 \NewDocumentCommand\EssenceCheckpoint{m}{\par\noindent\(\square\)\ #1}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</package>
 % \fi
