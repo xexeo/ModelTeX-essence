@@ -5,60 +5,68 @@
 %% The original source files were:
 %%
 %% modeltex-essence.dtx  (with options: `package')
-%% Copyright (C) 2026 Geraldo Xex^^c3^^a9o.
+%% Copyright (C) 2026 Geraldo Xexéo.
 %% LPPL 1.3c or later. Generated file; edit the dtx instead.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-essence}[2026/12/19 v0.1.0 Essence]
-\RequirePackage{base-magic}
+\ProvidesPackage{modeltex-essence}[2026/12/19 v0.2.0 Essence (SEMAT) diagrams and cards with TikZ]
+\RequirePackage{modeltex-base}
+\RequirePackage{amssymb}
 \usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,fit,calc,positioning}
 \definecolor{mtessenceaccent}{HTML}{7852A9}
 \definecolor{mtessencesoft}{HTML}{F2EBFA}
-\tikzset{essence node/.style={draw,thick,align=center,minimum width=24mm,
- minimum height=10mm,text width=26mm,inner sep=3pt,font=\small,fill=white},
- essence color/.style={every node/.append style={draw=mtessenceaccent,fill=mtessencesoft}},
- essence edge/.style={draw,thick}}
-\NewDocumentEnvironment{essencediagram}{O{}}{\begin{tikzpicture}[#1]\bmagicDefaultRoute{straight}}{\end{tikzpicture}}
-\newcommand\mtessencelink[5][]{\begingroup\bmagicLabelReset\bmagicLink[style={#2},#1]{#3}{#4}{#5}\endgroup}
 \tikzset{
- essence alpha/.style={essence node,ellipse,font=\small\bfseries},
- essence state/.style={essence node,rounded corners=3pt,font=\small\bfseries},
- essence work product/.style={essence node,rectangle,rounded corners=0pt},
- essence level/.style={essence node,trapezium,trapezium left angle=75,trapezium right angle=105,trapezium stretches=true},
- essence practice/.style={essence node,regular polygon,regular polygon sides=6,minimum size=18mm},
- essence kernel/.style={essence practice},
- essence activity/.style={essence node,rounded corners=2pt},
- essence activity space/.style={essence activity,dashed},
- essence competency/.style={essence node,rectangle},
- essence competency level/.style={essence state},
- essence pattern/.style={essence node},
- essence method/.style={essence node},
- essence association/.style={essence edge,-},
- essence successor/.style={essence edge,-{Latex[open]}},
- essence containment/.style={essence edge,{Diamond[length=2.6mm]}-},
- essence dependency/.style={essence edge,dashed,-{Latex[open]}}}
-\NewDocumentCommand\EssenceAlpha{O{} m m}{\node[essence alpha,#1](#2){#3};}
-\NewDocumentCommand\EssenceState{O{} m m}{\node[essence state,#1](#2){#3};}
-\NewDocumentCommand\EssenceWorkProduct{O{} m m}{\node[essence work product,#1](#2){\scriptsize Work product\\\normalsize #3};}
-\NewDocumentCommand\EssenceLevel{O{} m m}{\node[essence level,#1](#2){#3};}
-\NewDocumentCommand\EssencePractice{O{} m m}{\node[essence practice,#1](#2){#3};}
-\NewDocumentCommand\EssenceKernel{O{} m m}{\node[essence kernel,#1](#2){\scriptsize Kernel\\\normalsize #3};}
-\NewDocumentCommand\EssenceActivity{O{} m m}{\node[essence activity,#1](#2){\scriptsize Activity\\\normalsize #3};}
-\NewDocumentCommand\EssenceActivitySpace{O{} m m}{\node[essence activity space,#1](#2){\scriptsize Activity space\\\normalsize #3};}
-\NewDocumentCommand\EssenceCompetency{O{} m m}{\node[essence competency,#1](#2){\scriptsize Competency\\\normalsize #3};}
-\NewDocumentCommand\EssenceCompetencyLevel{O{} m m}{\node[essence competency level,#1](#2){#3};}
-\NewDocumentCommand\EssencePattern{O{} m m}{\node[essence pattern,#1](#2){\scriptsize Pattern\\\normalsize #3};}
-\NewDocumentCommand\EssenceMethod{O{} m m}{\node[essence method,#1](#2){\scriptsize Method\\\normalsize #3};}
+  essence node/.style={align=center,font=\small\bfseries,inner sep=3pt,minimum width=24mm,minimum height=11mm,text width=20mm},
+  essence edge/.style={draw,thick},
+  essence state/.style={essence node,draw,thick,rounded corners=4mm,fill=white},
+  essence alpha/.style={draw,thick,fill=white,isosceles triangle,isosceles triangle apex angle=70,shape border rotate=90,
+    inner sep=0pt,minimum width=13mm,minimum height=13mm,text width=0pt,font=\small\bfseries},
+  essence work product/.style={essence node,draw=none,fill=none,
+    path picture={\draw[thick,fill=white] ([xshift=4mm]path picture bounding box.north west)
+      -- (path picture bounding box.north east) -- (path picture bounding box.south east)
+      -- (path picture bounding box.south west) -- ([yshift=-4mm]path picture bounding box.north west) -- cycle;
+      \draw[thick] ([xshift=4mm]path picture bounding box.north west) -- ([xshift=4mm,yshift=-4mm]path picture bounding box.north west)
+      -- ([yshift=-4mm]path picture bounding box.north west);}},
+  essence activity/.style={essence node,draw=none,fill=none,
+    path picture={\draw[thick,fill=white] (path picture bounding box.north west)
+      -- ([xshift=-4mm]path picture bounding box.north east) -- ($(path picture bounding box.north east)!.5!(path picture bounding box.south east)$)
+      -- ([xshift=-4mm]path picture bounding box.south east) -- (path picture bounding box.south west) -- cycle;}},
+  essence activity space/.style={essence node,draw=none,fill=none,
+    path picture={\draw[thick,dashed,fill=white] (path picture bounding box.north west)
+      -- ([xshift=-4mm]path picture bounding box.north east) -- ($(path picture bounding box.north east)!.5!(path picture bounding box.south east)$)
+      -- ([xshift=-4mm]path picture bounding box.south east) -- (path picture bounding box.south west) -- cycle;}},
+  essence competency/.style={draw,thick,circle,fill=white,minimum size=13mm,inner sep=0pt,text width=0pt,
+    path picture={\draw[thick] ($(path picture bounding box.center)+(0,.9mm)$) circle (1.2mm);
+      \draw[thick] ($(path picture bounding box.center)+(-2.4mm,-3.4mm)$) arc (200:-20:2.5mm and 3mm) -- cycle;}},
+  essence practice/.style={draw,thick,fill=white,regular polygon,regular polygon sides=6,minimum size=15mm,inner sep=0pt,text width=0pt},
+  essence containment/.style={essence edge,{Diamond[length=3mm,width=2.4mm]}-},
+  essence successor/.style={essence edge,-{Triangle[length=2.8mm,width=2.4mm]}},
+  essence association/.style={essence edge,-},
+  essence dependency/.style={essence edge,dashed,-{Straight Barb[length=2.8mm,width=3mm]}}}
+\NewDocumentEnvironment{essencediagram}{O{}}
+  {\begin{tikzpicture}[#1]\modeltexDefaultRoute{straight}}
+  {\end{tikzpicture}}
+\newcommand\ess@below[4]{\modeltexMake{#1}{#2,label={[font=\small\bfseries,align=center,text width=28mm]below:{#4}}}{#3}{}}
+\NewDocumentCommand\EssenceState{O{} m m}{\modeltexMake{essence state}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceWorkProduct{O{} m m}{\modeltexMake{essence work product}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceActivity{O{} m m}{\modeltexMake{essence activity}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceActivitySpace{O{} m m}{\modeltexMake{essence activity space}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceAlpha{O{} m m}{\ess@below{essence alpha}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceCompetency{O{} m m}{\ess@below{essence competency}{#1}{#2}{#3}}
+\NewDocumentCommand\EssencePractice{O{} m m}{\ess@below{essence practice}{#1}{#2}{#3}}
+\newcommand\mtessencelink[5][]{\begingroup\modeltexLabelReset\modeltexLink[style={#2},#1]{#3}{#4}{#5}\endgroup}
 \NewDocumentCommand\EssenceAssociation{O{} m m m}{\mtessencelink[#1]{essence association}{#2}{#3}{#4}}
 \NewDocumentCommand\EssenceSuccessor{O{} m m}{\mtessencelink[#1]{essence successor}{#2}{#3}{}}
-\NewDocumentCommand\EssenceContains{O{} m m m}{\mtessencelink[#1]{essence containment}{#2}{#3}{#4}}
+\NewDocumentCommand\EssenceContains{O{} m m m}{\mtessencelink[label pos=ne,#1]{essence containment}{#2}{#3}{#4}}
 \NewDocumentCommand\EssenceDepends{O{} m m m}{\mtessencelink[#1]{essence dependency}{#2}{#3}{#4}}
 \NewDocumentCommand\EssenceStateCard{O{63mm} m m m m}{%
- \begingroup\setlength\fboxsep{5pt}\fbox{\begin{minipage}{#1}
- \centering\textbf{#2}\par\medskip\textbf{#3}\par\smallskip\hrule\smallskip
- \raggedright #5\par\smallskip\hrule\smallskip\hfill\footnotesize #4
- \end{minipage}}\endgroup}
+  \begingroup\setlength\fboxsep{0pt}\setlength\fboxrule{.8pt}%
+  \fbox{\begin{minipage}{#1}
+    \colorbox{mtessencesoft}{\parbox{\dimexpr#1-2\fboxsep\relax}{\centering\strut\textbf{#2}\\\textbf{\large #3}\strut}}\par
+    \vskip2pt\hrule\vskip4pt
+    \hspace*{4pt}\begin{minipage}{\dimexpr#1-8pt\relax}\raggedright\small #5\end{minipage}\par
+    \vskip4pt\hrule\vskip2pt\hspace*{4pt}\footnotesize #4\hfill\strut
+  \end{minipage}}\endgroup}
 \NewDocumentCommand\EssenceCheckpoint{m}{\par\noindent\(\square\)\ #1}
-\RequirePackage{amssymb}
 \endinput
 %%
 %% End of file `modeltex-essence.sty'.

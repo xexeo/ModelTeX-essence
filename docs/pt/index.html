@@ -1,7 +1,9 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ModelTeX-essence — Essence</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"></head><body>
-<header class="site-header"><div class="wrap nav"><a class="nav-brand" href="./"><img src="../favicon.svg" alt=""><span>ModelTeX<span class="suffix">-essence</span></span></a><nav class="nav-links"><a href="#overview">Visão geral</a><a href="#install">Instalação</a><a href="#scope">Escopo</a><a href="https://github.com/xexeo/ModelTeX-essence">GitHub ↗</a><a href="../">EN</a><a href="./">PT-BR</a></nav></div></header>
-<main><section class="hero"><div class="wrap"><img class="hero-logo" src="../logo.svg" alt="ModelTeX-essence"><h1>Essence</h1><p class="lead">Alphas, grafos de estados, produtos de trabalho, atividades, práticas e cartões de estado.</p><p>v0.1.0 · LaTeX / TikZ · LPPL 1.3c</p><div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-essence">Código-fonte ↗</a><a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX ↗</a></div></div></section>
-<section class="alt" id="overview"><div class="wrap"><h2>Visão geral</h2><p>Alphas, grafos de estados, produtos de trabalho, atividades, práticas e cartões de estado.</p><pre><code>\begin{essencediagram}
+<div class="mtx-bar" id="modeltex-bar"><div class="wrap mtx-inner"><a class="mtx-brand" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a><span class="mtx-tag">Diagramas para LaTeX e TikZ</span><span class="mtx-links" aria-label="Todos os pacotes"><a href="https://xexeo.github.io/ModelTeX-bpmn/pt/">BPMN</a><a href="https://xexeo.github.io/ModelTeX-uml/pt/">UML</a><a href="https://xexeo.github.io/ModelTeX-er/pt/">ER</a><a href="https://xexeo.github.io/ModelTeX-dfd/pt/">DFD</a><a href="https://xexeo.github.io/ModelTeX-idef/pt/">IDEF</a><a href="https://xexeo.github.io/ModelTeX-pertcpm/pt/">PERT/CPM</a><a href="https://xexeo.github.io/ModelTeX-aris/pt/">ARIS</a><a href="https://xexeo.github.io/ModelTeX-organogram/pt/">Organogram</a><a href="https://xexeo.github.io/ModelTeX-archimate/pt/">ArchiMate</a></span></div></div>
+  <header class="site-header"><div class="wrap nav"><a class="nav-brand" href="./"><img src="../favicon.svg" alt=""><span>ModelTeX<span class="suffix">-essence</span></span></a><nav class="nav-links"><a href="#overview">Visão geral</a><a href="#examples">Exemplos</a><a href="#commands">Comandos</a><a href="#install">Instalação</a><a href="#scope">Escopo</a><a class="nav-hub" href="https://github.com/xexeo/ModelTeX">Hub ModelTeX ↗</a><a href="https://github.com/xexeo/ModelTeX-essence">GitHub ↗</a><span class="lang-switch"><a href="../"><span class="flag flag-us"></span>EN</a><a href="./" aria-current="page"><span class="flag flag-br"></span>PT-BR</a></span></nav></div></header>
+<main><section class="hero"><div class="wrap"><img class="hero-logo" src="../logo.svg" alt="ModelTeX-essence"><h1>Essence</h1><p class="lead">Alphas, produtos de trabalho, atividades, espaços de atividades, competências, estados, práticas e cartões de estado imprimíveis.</p><p>v0.2.0 · LaTeX / TikZ · pdfLaTeX e LuaLaTeX · LPPL 1.3c</p><div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-essence">Código-fonte ↗</a><a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX">Hub ModelTeX ↗</a></div></div></section>
+<section class="alt" id="overview"><div class="wrap"><h2>Visão geral</h2><p>Diagramas Essence em LaTeX, desenhados segundo a notação do OMG Essence 1.2, cláusula 9. Use os comandos concisos dentro de <code>essencediagram</code>, ou os estilos TikZ subjacentes (<code>essence alpha</code>, <code>essence state</code>, <code>essence containment</code> e os demais).</p><pre><code>\usepackage{modeltex-essence}
+\begin{essencediagram}
   \EssenceAlpha[at={(0,0)}]{req}{Requirements}
   \EssenceWorkProduct[right=18mm of req]{spec}{Specification}
   \EssenceContains{req}{spec}{1..*}
@@ -13,6 +15,49 @@
 \EssenceStateCard{Requirements}{Bounded}{2/6}{
  \EssenceCheckpoint{Scope agreed}
  \EssenceCheckpoint{Stakeholders identified}}</code></pre></div></section>
-<section id="install"><div class="wrap"><h2>Instalação</h2><p><a href="https://github.com/xexeo/ModelTeX-base">base-magic</a></p><pre><code>pdflatex modeltex-essence.ins
+<section id="examples"><div class="wrap"><h2>Exemplos</h2>
+<h3>Alphas e contenção</h3><pre><code>\begin{essencediagram}
+  \EssenceAlpha[at={(0,0)}]{req}{Requirements}
+  \EssenceAlpha[at={(6,0)}]{sys}{Software System}
+  \EssenceContains[route=straight]{req.east}{sys.west}{1..*}
+  \EssenceState[at={(-3,-3.2)}]{a}{Conceived}
+  \EssenceState[at={(0,-3.2)}]{b}{Bounded}
+  \EssenceState[at={(3,-3.2)}]{c}{Coherent}
+  \EssenceSuccessor{a}{b}  \EssenceSuccessor{b}{c}
+\end{essencediagram}</code></pre>
+<img src="../ex-alpha.png" alt="Duas alfas, Requirements e Software System, ligadas por contenção, com estados Conceived, Bounded e Coherent" style="max-width:100%;">
+
+<h3>Atividades, produtos de trabalho e competências</h3><pre><code>\begin{essencediagram}
+  \EssenceActivitySpace[at={(0,0)}]{sp}{Specify the Software}
+  \EssenceActivity[at={(4.2,0)}]{ac}{Sprint Retrospective}
+  \EssenceWorkProduct[at={(8.4,0)}]{wp}{Iteration Plan}
+  \EssenceCompetency[at={(2.1,-3)}]{co}{Analysis}
+  \EssenceSuccessor{sp}{ac}
+  \EssenceAssociation[route=straight]{ac}{wp}{}
+  \EssenceDepends[route=straight]{co}{ac}{}
+\end{essencediagram}</code></pre>
+<img src="../ex-activity.png" alt="Espaço de atividade Specify the Software, atividade Sprint Retrospective, produto de trabalho Iteration Plan e competência Analysis" style="max-width:100%;">
+
+<h3>Cartão de estado imprimível</h3><pre><code>\EssenceStateCard{Requirements}{Bounded}{2/6}{
+  \EssenceCheckpoint{Scope agreed}
+  \EssenceCheckpoint{Stakeholders identified}}</code></pre>
+<img src="../ex-card.png" alt="Cartão de estado de Requirements no estado Bounded, 2 de 6, com dois itens de checklist" style="max-width:100%;">
+</div></section>
+<section class="alt" id="commands"><div class="wrap"><h2>Comandos</h2><table><thead><tr><th>Comando</th><th>Forma</th></tr></thead><tbody>
+<tr><td><code>\EssenceAlpha[opts]{id}{nome}</code></td><td>Triângulo, nome abaixo</td></tr>
+<tr><td><code>\EssenceWorkProduct[opts]{id}{nome}</code></td><td>Página com canto superior esquerdo cortado</td></tr>
+<tr><td><code>\EssenceActivity[opts]{id}{nome}</code></td><td>Pentágono apontando à direita</td></tr>
+<tr><td><code>\EssenceActivitySpace[opts]{id}{nome}</code></td><td>Mesmo pentágono, tracejado</td></tr>
+<tr><td><code>\EssenceCompetency[opts]{id}{nome}</code></td><td>Círculo com pessoa, nome abaixo</td></tr>
+<tr><td><code>\EssenceState[opts]{id}{nome}</code></td><td>Retângulo arredondado</td></tr>
+<tr><td><code>\EssencePractice[opts]{id}{nome}</code></td><td>Hexágono</td></tr>
+<tr><td><code>\EssenceContains{a}{b}{mult}</code></td><td>Linha com losango cheio na extremidade da super-alfa</td></tr>
+<tr><td><code>\EssenceSuccessor{a}{b}</code></td><td>Seta</td></tr>
+<tr><td><code>\EssenceAssociation{a}{b}{rótulo}</code></td><td>Linha</td></tr>
+<tr><td><code>\EssenceDepends{a}{b}{rótulo}</code></td><td>Linha tracejada</td></tr>
+<tr><td><code>\EssenceStateCard[largura]{alfa}{estado}{ordem}{checklist}</code></td><td>Cartão imprimível com cabeçalho, checklist e rodapé</td></tr>
+<tr><td><code>\EssenceCheckpoint{texto}</code></td><td>Item de checklist dentro de um cartão de estado</td></tr>
+</tbody></table></div></section>
+<section id="install"><div class="wrap"><h2>Instalação</h2><p>Requer o <a href="https://github.com/xexeo/ModelTeX-base">modeltex-base</a>. Motores: pdfLaTeX e LuaLaTeX.</p><pre><code>pdflatex modeltex-essence.ins
 pdflatex modeltex-essence.dtx
-pdflatex examples/demo.tex</code></pre><p><a href="../manual.pdf">Manual em PDF</a> · <a href="../demo.pdf">Exemplo em PDF</a></p></div></section><section class="alt" id="scope"><div class="wrap"><h2>Escopo</h2><p>Símbolos compactos e rotulados são usados para produtos de trabalho, núcleo, atividades, competências, padrões e métodos. A fidelidade gráfica integral, o catálogo do núcleo, a interoperabilidade e layouts avançados de cartões estão planejados.</p><p><a href="https://www.omg.org/spec/Essence/1.2">Essence 1.2, section 9.7 ↗</a></p></div></section></main><footer><div class="wrap">Geraldo Xexéo · COPPE/UFRJ · ModelTeX</div></footer></body></html>
+pdflatex examples/demo.tex</code></pre><p><a href="../manual.pdf">Manual em PDF</a> · <a href="../demo.pdf">Exemplo em PDF</a></p></div></section><section class="alt" id="scope"><div class="wrap"><h2>Escopo</h2><p>Os símbolos seguem a notação do Essence 1.2, cláusula 9. O catálogo do núcleo, a interoperabilidade e layouts avançados de cartões continuam planejados.</p><p><a href="https://www.omg.org/spec/Essence/1.2">OMG Essence 1.2, cláusula 9 ↗</a></p></div></section></main><footer><div class="wrap">Geraldo Xexéo · COPPE/UFRJ · ModelTeX</div></footer></body></html>

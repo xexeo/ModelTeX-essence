@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — 2026-12-19
+
+- Symbols redrawn following the notation of Essence 1.2, clause 9: alpha (triangle), work product (page with cut corner), activity (pentagon), activity space (dashed pentagon), competency (circle with person), state (rounded rectangle) and practice (hexagon).
+- Containment, successor, association and dependency relations drawn with the standard's line and arrow styles.
+- State cards with header, checklist and footer.
+- Complete manual.
+
 ## 0.1.0 — 2026-12-19
 
 Initial implementation: Alphas, state graphs, work products, activities, practices and printable state cards.

@@ -1,107 +1,206 @@
+% \iffalse meta-comment
+%
+% modeltex-essence.dtx -- Essence (SEMAT kernel and language) diagrams and cards with TikZ
+% Copyright (C) 2026 Geraldo Xexéo
+% Distributed under the LaTeX Project Public License (LPPL), version 1.3c or later.
+%
+% Run  latex modeltex-essence.ins  to generate modeltex-essence.sty (the .ins is written by hand),
+% and  lualatex modeltex-essence.dtx  (three times) to typeset this manual.
+% \fi
+%
 % \iffalse
 %<*driver>
 \documentclass[a4paper,11pt]{ltxdoc}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{modeltex-essence}
 \usepackage{hyperref}
-\usepackage{graphicx}
+\EnableCrossrefs
+\CodelineIndex
+\RecordChanges
 \begin{document}
-\DocInput{modeltex-essence.dtx}
+  \DocInput{modeltex-essence.dtx}
+  \PrintChanges
+  \PrintIndex
 \end{document}
 %</driver>
 % \fi
-% \title{The \textsf{modeltex-essence} package}
-% \author{Geraldo Xexéo \\ PESC/COPPE/UFRJ}
-% \date{19 December 2026 -- v0.1.0}
+%
+% \CheckSum{0}
+% \changes{v0.1.0}{2026/12/19}{First version}
+% \changes{v0.2.0}{2026/12/19}{Symbols redrawn after OMG Essence 1.2, clause 9 (triangular alpha, work product with a cut corner, pentagonal activity, dashed activity space, containment with diamond); state cards with header, checklist and footer; full manual}
+%
+% \title{The \textsf{modeltex-essence} package\\\large Essence (SEMAT) diagrams and cards with TikZ, version 0.2.0}
+% \author{Geraldo Xexéo\\PESC/COPPE/UFRJ}
+% \date{19 December 2026}
 % \maketitle
-% \begin{center}\includegraphics[width=.72\linewidth]{logo.pdf}\end{center}
-% \section{Overview}
-% Alphas, state graphs, work products, activities, practices and printable state cards.
-% Based on \url{https://www.omg.org/spec/Essence/1.2}.
-% Compact labelled symbols are used for work product, kernel, activity, competency, pattern and method; full symbol fidelity, kernel catalogue, interchange, and advanced card layouts remain planned.
-% \section{Easy language}
-% Node commands take optional TikZ keys, an identifier, and a label.
-% The example below uses the public interface.
+%
+% \begin{abstract}\noindent
+% \textsf{modeltex-essence} draws the graphical language of Essence, the OMG standard \emph{Kernel and Language for Software Engineering Methods} (Essence 1.2, SEMAT):
+% alphas and their states, work products, activity spaces and activities, competencies, and the printable \emph{state cards}. It belongs to the ModelTeX family and uses
+% \textsf{modeltex-base} for nodes, links and anchors. It works with pdfLaTeX and LuaLaTeX.
+% \end{abstract}
+%
+% \tableofcontents
+%
+% \section{Introduction}
+% Essence describes a software endeavour by \emph{alphas} (essential things to progress: Opportunity, Stakeholders, Requirements, Software System, Work, Way of Working, Team),
+% their \emph{states}, the \emph{work products} that evidence them, the \emph{activities} that move them and the \emph{competencies} needed. The package offers one command
+% for each symbol of the standard (clause 9.7):
+% \begin{center}\small\begin{tabular}{@{}lll@{}}
+% \textbf{Element} & \textbf{Symbol} & \textbf{Command}\\\hline
+% Alpha & triangle, name below & \cs{EssenceAlpha}\\
+% Work product & page with a cut top-left corner & \cs{EssenceWorkProduct}\\
+% Activity & pentagon pointing right & \cs{EssenceActivity}\\
+% Activity space & the same, dashed & \cs{EssenceActivitySpace}\\
+% Competency & circle with a person & \cs{EssenceCompetency}\\
+% Alpha state & rounded rectangle & \cs{EssenceState}\\
+% Pattern, practice & hexagon & \cs{EssencePractice}\\[2pt]
+% \textbf{Relation} & \textbf{Line} & \textbf{Command}\\\hline
+% Alpha containment & line, filled diamond at the super-alpha & \cs{EssenceContains}\\
+% Successor (state order) & arrow & \cs{EssenceSuccessor}\\
+% Association & plain line & \cs{EssenceAssociation}\\
+% Dependency & dashed arrow & \cs{EssenceDepends}
+% \end{tabular}\end{center}
+%
+% \section{The easy language}
+% A diagram is an \texttt{essencediagram} environment. Elements are \cs{Essence}\meta{Element}\oarg{keys}\marg{id}\marg{text}; keys are \texttt{at=} and any TikZ key.
+% Relations are \oarg{keys}\marg{from}\marg{to}\marg{label} with the routing and arrow-text keys of \textsf{modeltex-base} and node ids with optional anchors (\texttt{req.south}).
+% \DescribeMacro{essencediagram}\DescribeMacro{\EssenceAlpha}\DescribeMacro{\EssenceWorkProduct}\DescribeMacro{\EssenceContains}\DescribeMacro{\EssenceState}\DescribeMacro{\EssenceSuccessor}
 % \begin{verbatim}
 % \begin{essencediagram}
 %   \EssenceAlpha[at={(0,0)}]{req}{Requirements}
-%   \EssenceWorkProduct[right=18mm of req]{spec}{Specification}
-%   \EssenceContains{req}{spec}{1..*}
-%   \EssenceState[below=12mm of req]{a}{Conceived}
-%   \EssenceState[right=12mm of a]{b}{Bounded}
+%   \EssenceWorkProduct[at={(5,0)}]{spec}{Specification}
+%   \EssenceContains[route=straight]{req.east}{spec.west}{1..*}
+%   \EssenceState[at={(0,-3)}]{a}{Conceived}
+%   \EssenceState[at={(3.5,-3)}]{b}{Bounded}
 %   \EssenceSuccessor{a}{b}
 % \end{essencediagram}
-%
-% \EssenceStateCard{Requirements}{Bounded}{2/6}{
-%  \EssenceCheckpoint{Scope agreed}
-%  \EssenceCheckpoint{Stakeholders identified}}
 % \end{verbatim}
-% \section{TikZ language}
-% All styles are exposed with a package-specific prefix. Use explicit
-% node coordinates or positioning keys. The shared base-magic offers
-% routing and arrow label options. No global route default is changed.
-% \section{Example}
-% \input{examples/demo-body.tex}
-% \StopEventually{}
+% \DescribeMacro{\EssenceActivity}\DescribeMacro{\EssenceActivitySpace}\DescribeMacro{\EssenceCompetency}\DescribeMacro{\EssencePractice}
+% The name of alpha, competency and practice is written below the symbol, as allowed by the standard; the others carry it inside.
+%
+% \subsection{State cards}
+% \DescribeMacro{\EssenceStateCard}\DescribeMacro{\EssenceCheckpoint}
+% \cs{EssenceStateCard}\oarg{width}\marg{alpha}\marg{state}\marg{order, e.g.\ 2/6}\marg{checklist} prints the Alpha State Detail Card of clause 9.4.7.5:
+% the header has the alpha and the state, the body the checklist (\cs{EssenceCheckpoint}\marg{text}) and the footer the order of the state.
+% \begin{verbatim}
+% \EssenceStateCard{Requirements}{Bounded}{2/6}{
+%   \EssenceCheckpoint{Scope agreed}
+%   \EssenceCheckpoint{Stakeholders identified}}
+% \end{verbatim}
+%
+% \section{The TikZ language}
+% The styles \texttt{essence alpha}, \texttt{essence work product}, \texttt{essence activity}, \texttt{essence activity space}, \texttt{essence competency}, \texttt{essence state},
+% \texttt{essence practice} for nodes and \texttt{essence containment}, \texttt{essence successor}, \texttt{essence association}, \texttt{essence dependency} for edges can be used in plain TikZ:
+% \begin{verbatim}
+% \node[essence activity] (a) {Test the system};
+% \node[essence activity space, right=1cm of a] (s) {Specify};
+% \draw[essence successor] (a) -- (s);
+% \end{verbatim}
+%
+% \section{Examples}
+% \begin{enumerate}
+% \item Alphas, containment and state sequence: \texttt{docs/ex-alpha.png}, source \texttt{examples/ex-alpha.tex}.
+% \item Work products, activity spaces and activities: \texttt{docs/ex-activity.png}, source \texttt{examples/ex-activity.tex}.
+% \item A state card: \texttt{docs/ex-card.png}, source \texttt{examples/ex-card.tex}.
+% \end{enumerate}
+% \IndexPrologue{}
+%
+% \StopEventually{\PrintChanges\PrintIndex}
+%
 % \section{Implementation}
 % \iffalse
 %<*package>
 % \fi
+%
+% \subsection{Identification and dependencies}
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-essence}[2026/12/19 v0.1.0 Essence]
-\RequirePackage{base-magic}
+\ProvidesPackage{modeltex-essence}[2026/12/19 v0.2.0 Essence (SEMAT) diagrams and cards with TikZ]
+\RequirePackage{modeltex-base}
+\RequirePackage{amssymb}
 \usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,fit,calc,positioning}
 \definecolor{mtessenceaccent}{HTML}{7852A9}
 \definecolor{mtessencesoft}{HTML}{F2EBFA}
-\tikzset{essence node/.style={draw,thick,align=center,minimum width=24mm,
- minimum height=10mm,text width=26mm,inner sep=3pt,font=\small,fill=white},
- essence color/.style={every node/.append style={draw=mtessenceaccent,fill=mtessencesoft}},
- essence edge/.style={draw,thick}}
-\NewDocumentEnvironment{essencediagram}{O{}}{\begin{tikzpicture}[#1]\bmagicDefaultRoute{straight}}{\end{tikzpicture}}
-\newcommand\mtessencelink[5][]{\begingroup\bmagicLabelReset\bmagicLink[style={#2},#1]{#3}{#4}{#5}\endgroup}
+%    \end{macrocode}
+%
+% \subsection{The TikZ language}
+% Shapes are drawn in a \texttt{path picture} over a node without outline, so that anchors stay those of the rectangle.
+% The cut corner of the work product measures 3\,mm; the activity pentagon has a 4\,mm point.
+%    \begin{macrocode}
 \tikzset{
- essence alpha/.style={essence node,ellipse,font=\small\bfseries},
- essence state/.style={essence node,rounded corners=3pt,font=\small\bfseries},
- essence work product/.style={essence node,rectangle,rounded corners=0pt},
- essence level/.style={essence node,trapezium,trapezium left angle=75,trapezium right angle=105,trapezium stretches=true},
- essence practice/.style={essence node,regular polygon,regular polygon sides=6,minimum size=18mm},
- essence kernel/.style={essence practice},
- essence activity/.style={essence node,rounded corners=2pt},
- essence activity space/.style={essence activity,dashed},
- essence competency/.style={essence node,rectangle},
- essence competency level/.style={essence state},
- essence pattern/.style={essence node},
- essence method/.style={essence node},
- essence association/.style={essence edge,-},
- essence successor/.style={essence edge,-{Latex[open]}},
- essence containment/.style={essence edge,{Diamond[length=2.6mm]}-},
- essence dependency/.style={essence edge,dashed,-{Latex[open]}}}
-% Compact type-labelled representations for symbols not yet drawn in full.
-\NewDocumentCommand\EssenceAlpha{O{} m m}{\node[essence alpha,#1](#2){#3};}
-\NewDocumentCommand\EssenceState{O{} m m}{\node[essence state,#1](#2){#3};}
-\NewDocumentCommand\EssenceWorkProduct{O{} m m}{\node[essence work product,#1](#2){\scriptsize Work product\\\normalsize #3};}
-\NewDocumentCommand\EssenceLevel{O{} m m}{\node[essence level,#1](#2){#3};}
-\NewDocumentCommand\EssencePractice{O{} m m}{\node[essence practice,#1](#2){#3};}
-\NewDocumentCommand\EssenceKernel{O{} m m}{\node[essence kernel,#1](#2){\scriptsize Kernel\\\normalsize #3};}
-\NewDocumentCommand\EssenceActivity{O{} m m}{\node[essence activity,#1](#2){\scriptsize Activity\\\normalsize #3};}
-\NewDocumentCommand\EssenceActivitySpace{O{} m m}{\node[essence activity space,#1](#2){\scriptsize Activity space\\\normalsize #3};}
-\NewDocumentCommand\EssenceCompetency{O{} m m}{\node[essence competency,#1](#2){\scriptsize Competency\\\normalsize #3};}
-\NewDocumentCommand\EssenceCompetencyLevel{O{} m m}{\node[essence competency level,#1](#2){#3};}
-\NewDocumentCommand\EssencePattern{O{} m m}{\node[essence pattern,#1](#2){\scriptsize Pattern\\\normalsize #3};}
-\NewDocumentCommand\EssenceMethod{O{} m m}{\node[essence method,#1](#2){\scriptsize Method\\\normalsize #3};}
+  essence node/.style={align=center,font=\small\bfseries,inner sep=3pt,minimum width=24mm,minimum height=11mm,text width=20mm},
+  essence edge/.style={draw,thick},
+  essence state/.style={essence node,draw,thick,rounded corners=4mm,fill=white},
+  essence alpha/.style={draw,thick,fill=white,isosceles triangle,isosceles triangle apex angle=70,shape border rotate=90,
+    inner sep=0pt,minimum width=13mm,minimum height=13mm,text width=0pt,font=\small\bfseries},
+  essence work product/.style={essence node,draw=none,fill=none,
+    path picture={\draw[thick,fill=white] ([xshift=4mm]path picture bounding box.north west)
+      -- (path picture bounding box.north east) -- (path picture bounding box.south east)
+      -- (path picture bounding box.south west) -- ([yshift=-4mm]path picture bounding box.north west) -- cycle;
+      \draw[thick] ([xshift=4mm]path picture bounding box.north west) -- ([xshift=4mm,yshift=-4mm]path picture bounding box.north west)
+      -- ([yshift=-4mm]path picture bounding box.north west);}},
+  essence activity/.style={essence node,draw=none,fill=none,
+    path picture={\draw[thick,fill=white] (path picture bounding box.north west)
+      -- ([xshift=-4mm]path picture bounding box.north east) -- ($(path picture bounding box.north east)!.5!(path picture bounding box.south east)$)
+      -- ([xshift=-4mm]path picture bounding box.south east) -- (path picture bounding box.south west) -- cycle;}},
+  essence activity space/.style={essence node,draw=none,fill=none,
+    path picture={\draw[thick,dashed,fill=white] (path picture bounding box.north west)
+      -- ([xshift=-4mm]path picture bounding box.north east) -- ($(path picture bounding box.north east)!.5!(path picture bounding box.south east)$)
+      -- ([xshift=-4mm]path picture bounding box.south east) -- (path picture bounding box.south west) -- cycle;}},
+  essence competency/.style={draw,thick,circle,fill=white,minimum size=13mm,inner sep=0pt,text width=0pt,
+    path picture={\draw[thick] ($(path picture bounding box.center)+(0,.9mm)$) circle (1.2mm);
+      \draw[thick] ($(path picture bounding box.center)+(-2.4mm,-3.4mm)$) arc (200:-20:2.5mm and 3mm) -- cycle;}},
+  essence practice/.style={draw,thick,fill=white,regular polygon,regular polygon sides=6,minimum size=15mm,inner sep=0pt,text width=0pt},
+  essence containment/.style={essence edge,{Diamond[length=3mm,width=2.4mm]}-},
+  essence successor/.style={essence edge,-{Triangle[length=2.8mm,width=2.4mm]}},
+  essence association/.style={essence edge,-},
+  essence dependency/.style={essence edge,dashed,-{Straight Barb[length=2.8mm,width=3mm]}}}
+%    \end{macrocode}
+%
+% \subsection{The easy language}
+% \begin{environment}{essencediagram}
+%    \begin{macrocode}
+\NewDocumentEnvironment{essencediagram}{O{}}
+  {\begin{tikzpicture}[#1]\modeltexDefaultRoute{straight}}
+  {\end{tikzpicture}}
+%    \end{macrocode}
+% \end{environment}
+% Symbols with the name inside, and symbols with the name below (alpha, competency, practice).
+%    \begin{macrocode}
+\newcommand\ess@below[4]{\modeltexMake{#1}{#2,label={[font=\small\bfseries,align=center,text width=28mm]below:{#4}}}{#3}{}}
+\NewDocumentCommand\EssenceState{O{} m m}{\modeltexMake{essence state}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceWorkProduct{O{} m m}{\modeltexMake{essence work product}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceActivity{O{} m m}{\modeltexMake{essence activity}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceActivitySpace{O{} m m}{\modeltexMake{essence activity space}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceAlpha{O{} m m}{\ess@below{essence alpha}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceCompetency{O{} m m}{\ess@below{essence competency}{#1}{#2}{#3}}
+\NewDocumentCommand\EssencePractice{O{} m m}{\ess@below{essence practice}{#1}{#2}{#3}}
+%    \end{macrocode}
+% Relations are links of \textsf{modeltex-base}. In a containment the diamond is at the \emph{from} end (the super-alpha) and the label (the bounds) at the other end.
+%    \begin{macrocode}
+\newcommand\mtessencelink[5][]{\begingroup\modeltexLabelReset\modeltexLink[style={#2},#1]{#3}{#4}{#5}\endgroup}
 \NewDocumentCommand\EssenceAssociation{O{} m m m}{\mtessencelink[#1]{essence association}{#2}{#3}{#4}}
 \NewDocumentCommand\EssenceSuccessor{O{} m m}{\mtessencelink[#1]{essence successor}{#2}{#3}{}}
-\NewDocumentCommand\EssenceContains{O{} m m m}{\mtessencelink[#1]{essence containment}{#2}{#3}{#4}}
+\NewDocumentCommand\EssenceContains{O{} m m m}{\mtessencelink[label pos=ne,#1]{essence containment}{#2}{#3}{#4}}
 \NewDocumentCommand\EssenceDepends{O{} m m m}{\mtessencelink[#1]{essence dependency}{#2}{#3}{#4}}
+%    \end{macrocode}
+%
+% \subsection{State cards}
+%    \begin{macrocode}
 \NewDocumentCommand\EssenceStateCard{O{63mm} m m m m}{%
- \begingroup\setlength\fboxsep{5pt}\fbox{\begin{minipage}{#1}
- \centering\textbf{#2}\par\medskip\textbf{#3}\par\smallskip\hrule\smallskip
- \raggedright #5\par\smallskip\hrule\smallskip\hfill\footnotesize #4
- \end{minipage}}\endgroup}
+  \begingroup\setlength\fboxsep{0pt}\setlength\fboxrule{.8pt}%
+  \fbox{\begin{minipage}{#1}
+    \colorbox{mtessencesoft}{\parbox{\dimexpr#1-2\fboxsep\relax}{\centering\strut\textbf{#2}\\\textbf{\large #3}\strut}}\par
+    \vskip2pt\hrule\vskip4pt
+    \hspace*{4pt}\begin{minipage}{\dimexpr#1-8pt\relax}\raggedright\small #5\end{minipage}\par
+    \vskip4pt\hrule\vskip2pt\hspace*{4pt}\footnotesize #4\hfill\strut
+  \end{minipage}}\endgroup}
 \NewDocumentCommand\EssenceCheckpoint{m}{\par\noindent\(\square\)\ #1}
-\RequirePackage{amssymb}
 %    \end{macrocode}
 % \iffalse
 %</package>
 % \fi
+% \Finale
 \endinput
