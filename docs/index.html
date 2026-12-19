@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ModelTeX-essence — Essence</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<header class="site-header"><div class="wrap nav"><a class="nav-brand" href="./"><img src="favicon.svg" alt=""><span>ModelTeX<span class="suffix">-essence</span></span></a><nav class="nav-links"><a href="#overview">Overview</a><a href="#install">Installation</a><a href="#scope">Scope</a><a href="https://github.com/xexeo/ModelTeX-essence">GitHub ↗</a><a href="./">EN</a><a href="pt/">PT-BR</a></nav></div></header>
+<main><section class="hero"><div class="wrap"><img class="hero-logo" src="logo.svg" alt="ModelTeX-essence"><h1>Essence</h1><p class="lead">Alphas, state graphs, work products, activities, practices and printable state cards.</p><p>v0.1.0 · LaTeX / TikZ · LPPL 1.3c</p><div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-essence">Source ↗</a><a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX ↗</a></div></div></section>
+<section class="alt" id="overview"><div class="wrap"><h2>Overview</h2><p>Alphas, state graphs, work products, activities, practices and printable state cards.</p><pre><code>\begin{essencediagram}
+  \EssenceAlpha[at={(0,0)}]{req}{Requirements}
+  \EssenceWorkProduct[right=18mm of req]{spec}{Specification}
+  \EssenceContains{req}{spec}{1..*}
+  \EssenceState[below=12mm of req]{a}{Conceived}
+  \EssenceState[right=12mm of a]{b}{Bounded}
+  \EssenceSuccessor{a}{b}
+\end{essencediagram}
+
+\EssenceStateCard{Requirements}{Bounded}{2/6}{
+ \EssenceCheckpoint{Scope agreed}
+ \EssenceCheckpoint{Stakeholders identified}}</code></pre></div></section>
+<section id="install"><div class="wrap"><h2>Installation</h2><p><a href="https://github.com/xexeo/ModelTeX-base">base-magic</a></p><pre><code>pdflatex modeltex-essence.ins
+pdflatex modeltex-essence.dtx
+pdflatex examples/demo.tex</code></pre><p><a href="manual.pdf">PDF manual</a> · <a href="demo.pdf">Example PDF</a></p></div></section><section class="alt" id="scope"><div class="wrap"><h2>Scope</h2><p>Compact labelled symbols are used for work product, kernel, activity, competency, pattern and method; full symbol fidelity, kernel catalogue, interchange, and advanced card layouts remain planned.</p><p><a href="https://www.omg.org/spec/Essence/1.2">Essence 1.2, section 9.7 ↗</a></p></div></section></main><footer><div class="wrap">Geraldo Xexéo · COPPE/UFRJ · ModelTeX</div></footer></body></html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ModelTeX-essence — Essence</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"></head><body>
+<header class="site-header"><div class="wrap nav"><a class="nav-brand" href="./"><img src="../favicon.svg" alt=""><span>ModelTeX<span class="suffix">-essence</span></span></a><nav class="nav-links"><a href="#overview">Visão geral</a><a href="#install">Instalação</a><a href="#scope">Escopo</a><a href="https://github.com/xexeo/ModelTeX-essence">GitHub ↗</a><a href="../">EN</a><a href="./">PT-BR</a></nav></div></header>
+<main><section class="hero"><div class="wrap"><img class="hero-logo" src="../logo.svg" alt="ModelTeX-essence"><h1>Essence</h1><p class="lead">Alphas, grafos de estados, produtos de trabalho, atividades, práticas e cartões de estado.</p><p>v0.1.0 · LaTeX / TikZ · LPPL 1.3c</p><div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-essence">Código-fonte ↗</a><a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX ↗</a></div></div></section>
+<section class="alt" id="overview"><div class="wrap"><h2>Visão geral</h2><p>Alphas, grafos de estados, produtos de trabalho, atividades, práticas e cartões de estado.</p><pre><code>\begin{essencediagram}
+  \EssenceAlpha[at={(0,0)}]{req}{Requirements}
+  \EssenceWorkProduct[right=18mm of req]{spec}{Specification}
+  \EssenceContains{req}{spec}{1..*}
+  \EssenceState[below=12mm of req]{a}{Conceived}
+  \EssenceState[right=12mm of a]{b}{Bounded}
+  \EssenceSuccessor{a}{b}
+\end{essencediagram}
+
+\EssenceStateCard{Requirements}{Bounded}{2/6}{
+ \EssenceCheckpoint{Scope agreed}
+ \EssenceCheckpoint{Stakeholders identified}}</code></pre></div></section>
+<section id="install"><div class="wrap"><h2>Instalação</h2><p><a href="https://github.com/xexeo/ModelTeX-base">base-magic</a></p><pre><code>pdflatex modeltex-essence.ins
+pdflatex modeltex-essence.dtx
+pdflatex examples/demo.tex</code></pre><p><a href="../manual.pdf">Manual em PDF</a> · <a href="../demo.pdf">Exemplo em PDF</a></p></div></section><section class="alt" id="scope"><div class="wrap"><h2>Escopo</h2><p>Símbolos compactos e rotulados são usados para produtos de trabalho, núcleo, atividades, competências, padrões e métodos. A fidelidade gráfica integral, o catálogo do núcleo, a interoperabilidade e layouts avançados de cartões estão planejados.</p><p><a href="https://www.omg.org/spec/Essence/1.2">Essence 1.2, section 9.7 ↗</a></p></div></section></main><footer><div class="wrap">Geraldo Xexéo · COPPE/UFRJ · ModelTeX</div></footer></body></html>

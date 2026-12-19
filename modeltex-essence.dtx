@@ -1,0 +1,107 @@
+% \iffalse
+%<*driver>
+\documentclass[a4paper,11pt]{ltxdoc}
+\usepackage{modeltex-essence}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\begin{document}
+\DocInput{modeltex-essence.dtx}
+\end{document}
+%</driver>
+% \fi
+% \title{The \textsf{modeltex-essence} package}
+% \author{Geraldo Xexéo \\ PESC/COPPE/UFRJ}
+% \date{19 December 2026 -- v0.1.0}
+% \maketitle
+% \begin{center}\includegraphics[width=.72\linewidth]{logo.pdf}\end{center}
+% \section{Overview}
+% Alphas, state graphs, work products, activities, practices and printable state cards.
+% Based on \url{https://www.omg.org/spec/Essence/1.2}.
+% Compact labelled symbols are used for work product, kernel, activity, competency, pattern and method; full symbol fidelity, kernel catalogue, interchange, and advanced card layouts remain planned.
+% \section{Easy language}
+% Node commands take optional TikZ keys, an identifier, and a label.
+% The example below uses the public interface.
+% \begin{verbatim}
+% \begin{essencediagram}
+%   \EssenceAlpha[at={(0,0)}]{req}{Requirements}
+%   \EssenceWorkProduct[right=18mm of req]{spec}{Specification}
+%   \EssenceContains{req}{spec}{1..*}
+%   \EssenceState[below=12mm of req]{a}{Conceived}
+%   \EssenceState[right=12mm of a]{b}{Bounded}
+%   \EssenceSuccessor{a}{b}
+% \end{essencediagram}
+%
+% \EssenceStateCard{Requirements}{Bounded}{2/6}{
+%  \EssenceCheckpoint{Scope agreed}
+%  \EssenceCheckpoint{Stakeholders identified}}
+% \end{verbatim}
+% \section{TikZ language}
+% All styles are exposed with a package-specific prefix. Use explicit
+% node coordinates or positioning keys. The shared base-magic offers
+% routing and arrow label options. No global route default is changed.
+% \section{Example}
+% \input{examples/demo-body.tex}
+% \StopEventually{}
+% \section{Implementation}
+% \iffalse
+%<*package>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modeltex-essence}[2026/12/19 v0.1.0 Essence]
+\RequirePackage{base-magic}
+\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,fit,calc,positioning}
+\definecolor{mtessenceaccent}{HTML}{7852A9}
+\definecolor{mtessencesoft}{HTML}{F2EBFA}
+\tikzset{essence node/.style={draw,thick,align=center,minimum width=24mm,
+ minimum height=10mm,text width=26mm,inner sep=3pt,font=\small,fill=white},
+ essence color/.style={every node/.append style={draw=mtessenceaccent,fill=mtessencesoft}},
+ essence edge/.style={draw,thick}}
+\NewDocumentEnvironment{essencediagram}{O{}}{\begin{tikzpicture}[#1]\bmagicDefaultRoute{straight}}{\end{tikzpicture}}
+\newcommand\mtessencelink[5][]{\begingroup\bmagicLabelReset\bmagicLink[style={#2},#1]{#3}{#4}{#5}\endgroup}
+\tikzset{
+ essence alpha/.style={essence node,ellipse,font=\small\bfseries},
+ essence state/.style={essence node,rounded corners=3pt,font=\small\bfseries},
+ essence work product/.style={essence node,rectangle,rounded corners=0pt},
+ essence level/.style={essence node,trapezium,trapezium left angle=75,trapezium right angle=105,trapezium stretches=true},
+ essence practice/.style={essence node,regular polygon,regular polygon sides=6,minimum size=18mm},
+ essence kernel/.style={essence practice},
+ essence activity/.style={essence node,rounded corners=2pt},
+ essence activity space/.style={essence activity,dashed},
+ essence competency/.style={essence node,rectangle},
+ essence competency level/.style={essence state},
+ essence pattern/.style={essence node},
+ essence method/.style={essence node},
+ essence association/.style={essence edge,-},
+ essence successor/.style={essence edge,-{Latex[open]}},
+ essence containment/.style={essence edge,{Diamond[length=2.6mm]}-},
+ essence dependency/.style={essence edge,dashed,-{Latex[open]}}}
+% Compact type-labelled representations for symbols not yet drawn in full.
+\NewDocumentCommand\EssenceAlpha{O{} m m}{\node[essence alpha,#1](#2){#3};}
+\NewDocumentCommand\EssenceState{O{} m m}{\node[essence state,#1](#2){#3};}
+\NewDocumentCommand\EssenceWorkProduct{O{} m m}{\node[essence work product,#1](#2){\scriptsize Work product\\\normalsize #3};}
+\NewDocumentCommand\EssenceLevel{O{} m m}{\node[essence level,#1](#2){#3};}
+\NewDocumentCommand\EssencePractice{O{} m m}{\node[essence practice,#1](#2){#3};}
+\NewDocumentCommand\EssenceKernel{O{} m m}{\node[essence kernel,#1](#2){\scriptsize Kernel\\\normalsize #3};}
+\NewDocumentCommand\EssenceActivity{O{} m m}{\node[essence activity,#1](#2){\scriptsize Activity\\\normalsize #3};}
+\NewDocumentCommand\EssenceActivitySpace{O{} m m}{\node[essence activity space,#1](#2){\scriptsize Activity space\\\normalsize #3};}
+\NewDocumentCommand\EssenceCompetency{O{} m m}{\node[essence competency,#1](#2){\scriptsize Competency\\\normalsize #3};}
+\NewDocumentCommand\EssenceCompetencyLevel{O{} m m}{\node[essence competency level,#1](#2){#3};}
+\NewDocumentCommand\EssencePattern{O{} m m}{\node[essence pattern,#1](#2){\scriptsize Pattern\\\normalsize #3};}
+\NewDocumentCommand\EssenceMethod{O{} m m}{\node[essence method,#1](#2){\scriptsize Method\\\normalsize #3};}
+\NewDocumentCommand\EssenceAssociation{O{} m m m}{\mtessencelink[#1]{essence association}{#2}{#3}{#4}}
+\NewDocumentCommand\EssenceSuccessor{O{} m m}{\mtessencelink[#1]{essence successor}{#2}{#3}{}}
+\NewDocumentCommand\EssenceContains{O{} m m m}{\mtessencelink[#1]{essence containment}{#2}{#3}{#4}}
+\NewDocumentCommand\EssenceDepends{O{} m m m}{\mtessencelink[#1]{essence dependency}{#2}{#3}{#4}}
+\NewDocumentCommand\EssenceStateCard{O{63mm} m m m m}{%
+ \begingroup\setlength\fboxsep{5pt}\fbox{\begin{minipage}{#1}
+ \centering\textbf{#2}\par\medskip\textbf{#3}\par\smallskip\hrule\smallskip
+ \raggedright #5\par\smallskip\hrule\smallskip\hfill\footnotesize #4
+ \end{minipage}}\endgroup}
+\NewDocumentCommand\EssenceCheckpoint{m}{\par\noindent\(\square\)\ #1}
+\RequirePackage{amssymb}
+%    \end{macrocode}
+% \iffalse
+%</package>
+% \fi
+\endinput
