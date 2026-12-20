@@ -31,7 +31,7 @@ Alphas, work products, activities, activity spaces, competencies, states, practi
 
 | Command | Shape | Purpose |
 |---|---|---|
-| `\EssenceAlpha[opts]{id}{name}` | Triangle, name below | Essence alpha |
+| `\EssenceAlpha[opts]{id}{name}` | Rectangle with the name inside, coloured by kernel area (`area=customer|solution|endeavor`) | Essence alpha |
 | `\EssenceWorkProduct[opts]{id}{name}` | Page with cut upper-left corner | Work product |
 | `\EssenceActivity[opts]{id}{name}` | Pentagon pointing right | Activity |
 | `\EssenceActivitySpace[opts]{id}{name}` | Same pentagon, dashed | Activity space |

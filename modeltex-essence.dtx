@@ -20,9 +20,9 @@
 \RecordChanges
 \usepackage{fvextra}
 \DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
-  {fontsize=\small,breaklines,breakanywhere,numbers=left,firstnumber=last,xleftmargin=2em}
+  {fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={},breakindent=1em,numbers=left,firstnumber=last,xleftmargin=2em,xrightmargin=0pt}
 \DefineVerbatimEnvironment{modeltexmanualexample}{Verbatim}
-  {fontsize=\footnotesize,breaklines,breakanywhere,gobble=2}
+  {fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={},gobble=2}
 \begin{document}
   \DocInput{modeltex-essence.dtx}
   \PrintChanges
@@ -33,11 +33,12 @@
 %
 % \CheckSum{0}
 % \changes{v0.1.0}{2026/12/19}{First version}
-% \changes{v0.2.0}{2026/12/19}{Symbols redrawn after OMG Essence 1.2, clause 9 (triangular alpha, work product with a cut corner, pentagonal activity, dashed activity space, containment with diamond); state cards with header, checklist and footer; full manual}
+% \changes{v0.3.0}{2026/12/20}{Alpha drawn as a rectangle coloured by kernel area (as in the books), \cs{EssenceArea} bands, no hyphenation inside symbols, padding for the work product fold}
+% \changes{v0.2.0}{2026/12/19}{Symbols redrawn after OMG Essence 1.2, clause 9 (alpha, work product with a cut corner, pentagonal activity, dashed activity space, containment with diamond); state cards with header, checklist and footer; full manual}
 %
-% \title{The \textsf{modeltex-essence} package\\\large Essence (SEMAT) diagrams and cards with TikZ, version 0.2.0}
+% \title{The \textsf{modeltex-essence} package\\\large Essence (SEMAT) diagrams and cards with TikZ, version 0.3.0}
 % \author{Geraldo Xexéo\\PESC/COPPE/UFRJ}
-% \date{19 December 2026}
+% \date{20 December 2026}
 % \maketitle
 %
 % \begin{abstract}\noindent
@@ -54,7 +55,7 @@
 % for each symbol of the standard (clause 9.7):
 % \begin{center}\small\begin{tabular}{@{}lll@{}}
 % \textbf{Element} & \textbf{Symbol} & \textbf{Command}\\\hline
-% Alpha & triangle, name below & \cs{EssenceAlpha}\\
+% Alpha & rectangle, coloured by kernel area & \cs{EssenceAlpha}\\
 % Work product & page with a cut top-left corner & \cs{EssenceWorkProduct}\\
 % Activity & pentagon pointing right & \cs{EssenceActivity}\\
 % Activity space & the same, dashed & \cs{EssenceActivitySpace}\\
@@ -83,7 +84,7 @@
 % \end{essencediagram}
 % \end{modeltexmanualexample}
 % \DescribeMacro{\EssenceActivity}\DescribeMacro{\EssenceActivitySpace}\DescribeMacro{\EssenceCompetency}\DescribeMacro{\EssencePractice}
-% The name of alpha, competency and practice is written below the symbol, as allowed by the standard; the others carry it inside.
+% The alpha is a box with its name inside, filled according to the kernel area with \texttt{area=customer}, \texttt{solution} or \texttt{endeavor}; \cs{EssenceArea}\oarg{keys}\marg{id}\marg{title}\marg{(a)(b)\dots} draws the coloured band of an area behind a group of nodes. The name of competency and practice is written below the symbol, as allowed by the standard; the others carry it inside.
 %
 % \subsection{State cards}
 % \DescribeMacro{\EssenceStateCard}\DescribeMacro{\EssenceCheckpoint}
@@ -109,6 +110,7 @@
 % \item Alphas, containment and state sequence: \texttt{docs/ex-alpha.png}, source \texttt{examples/ex-alpha.tex}.
 % \item Work products, activity spaces and activities: \texttt{docs/ex-activity.png}, source \texttt{examples/ex-activity.tex}.
 % \item A state card: \texttt{docs/ex-card.png}, source \texttt{examples/ex-card.tex}.
+% \item The seven alphas of the kernel in their three areas: \texttt{docs/ex-kernel.png}, source \texttt{examples/ex-kernel.tex}.
 % \end{enumerate}
 % \IndexPrologue{}
 %
@@ -122,10 +124,13 @@
 % \subsection{Identification and dependencies}
 %    \begin{modeltexmanualcode}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-essence}[2026/12/19 v0.2.0 Essence (SEMAT) diagrams and cards with TikZ]
+\ProvidesPackage{modeltex-essence}[2026/12/20 v0.3.0 Essence (SEMAT) diagrams and cards with TikZ]
 \RequirePackage{modeltex-base}
 \RequirePackage{amssymb}
-\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,fit,calc,positioning}
+\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,fit,calc,positioning,backgrounds}
+\definecolor{mtessencecustomer}{HTML}{CDE9A6}
+\definecolor{mtessencesolution}{HTML}{FFF29A}
+\definecolor{mtessenceendeavor}{HTML}{B9ECF2}
 \definecolor{mtessenceaccent}{HTML}{7852A9}
 \definecolor{mtessencesoft}{HTML}{F2EBFA}
 %    \end{modeltexmanualcode}
@@ -135,22 +140,27 @@
 % The cut corner of the work product measures 3\,mm; the activity pentagon has a 4\,mm point.
 %    \begin{modeltexmanualcode}
 \tikzset{
-  essence node/.style={align=center,font=\small\bfseries,inner sep=3pt,minimum width=24mm,minimum height=11mm,text width=20mm},
+  essence node/.style={align=center,font=\small\bfseries,execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 },inner xsep=3pt,inner ysep=5pt,minimum width=26mm,minimum height=12mm,text width=21mm},
   essence edge/.style={draw,thick},
   essence state/.style={essence node,draw,thick,rounded corners=4mm,fill=white},
-  essence alpha/.style={draw,thick,fill=white,isosceles triangle,isosceles triangle apex angle=70,shape border rotate=90,
-    inner sep=0pt,minimum width=13mm,minimum height=13mm,text width=0pt,font=\small\bfseries},
+  essence alpha/.style={essence node,draw,thick,fill=white,minimum width=32mm,text width=28mm},
+  area/.is choice,
+  area/customer/.style={fill=mtessencecustomer},
+  area/solution/.style={fill=mtessencesolution},
+  area/endeavor/.style={fill=mtessenceendeavor},
+  area/endeavour/.style={fill=mtessenceendeavor},
+  essence area/.style={draw=none,rounded corners=2mm,inner sep=3mm},
   essence work product/.style={essence node,draw=none,fill=none,
     path picture={\draw[thick,fill=white] ([xshift=4mm]path picture bounding box.north west)
       -- (path picture bounding box.north east) -- (path picture bounding box.south east)
       -- (path picture bounding box.south west) -- ([yshift=-4mm]path picture bounding box.north west) -- cycle;
       \draw[thick] ([xshift=4mm]path picture bounding box.north west) -- ([xshift=4mm,yshift=-4mm]path picture bounding box.north west)
       -- ([yshift=-4mm]path picture bounding box.north west);}},
-  essence activity/.style={essence node,draw=none,fill=none,
+  essence activity/.style={essence node,minimum width=32mm,draw=none,fill=none,
     path picture={\draw[thick,fill=white] (path picture bounding box.north west)
       -- ([xshift=-4mm]path picture bounding box.north east) -- ($(path picture bounding box.north east)!.5!(path picture bounding box.south east)$)
       -- ([xshift=-4mm]path picture bounding box.south east) -- (path picture bounding box.south west) -- cycle;}},
-  essence activity space/.style={essence node,draw=none,fill=none,
+  essence activity space/.style={essence node,minimum width=32mm,draw=none,fill=none,
     path picture={\draw[thick,dashed,fill=white] (path picture bounding box.north west)
       -- ([xshift=-4mm]path picture bounding box.north east) -- ($(path picture bounding box.north east)!.5!(path picture bounding box.south east)$)
       -- ([xshift=-4mm]path picture bounding box.south east) -- (path picture bounding box.south west) -- cycle;}},
@@ -179,7 +189,12 @@
 \NewDocumentCommand\EssenceWorkProduct{O{} m m}{\modeltexMake{essence work product}{#1}{#2}{#3}}
 \NewDocumentCommand\EssenceActivity{O{} m m}{\modeltexMake{essence activity}{#1}{#2}{#3}}
 \NewDocumentCommand\EssenceActivitySpace{O{} m m}{\modeltexMake{essence activity space}{#1}{#2}{#3}}
-\NewDocumentCommand\EssenceAlpha{O{} m m}{\ess@below{essence alpha}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceAlpha{O{} m m}{\modeltexMake{essence alpha}{#1}{#2}{#3}}
+\NewDocumentCommand\EssenceArea{O{} m m m}{%
+  \begin{scope}[on background layer]
+    \node[essence area,fit=#4,#1] (#2) {};
+    \node[font=\small\bfseries\color{black!70},rotate=90,anchor=south] at (#2.west) {#3};
+  \end{scope}}
 \NewDocumentCommand\EssenceCompetency{O{} m m}{\ess@below{essence competency}{#1}{#2}{#3}}
 \NewDocumentCommand\EssencePractice{O{} m m}{\ess@below{essence practice}{#1}{#2}{#3}}
 %    \end{modeltexmanualcode}
@@ -194,7 +209,7 @@
 %
 % \subsection{State cards}
 %    \begin{modeltexmanualcode}
-\NewDocumentCommand\EssenceStateCard{O{63mm} m m m m}{%
+\NewDocumentCommand\EssenceStateCard{O{80mm} m m m m}{%
   \begingroup\setlength\fboxsep{0pt}\setlength\fboxrule{.8pt}%
   \fbox{\begin{minipage}{#1}
     \colorbox{mtessencesoft}{\parbox{\dimexpr#1-2\fboxsep\relax}{\centering\strut\textbf{#2}\\\textbf{\large #3}\strut}}\par

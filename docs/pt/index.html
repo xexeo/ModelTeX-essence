@@ -16,12 +16,12 @@
  \EssenceCheckpoint{Stakeholders identified}}</code></pre></div></section>
 <section id="examples"><div class="wrap"><h2>Exemplos</h2>
 <h3>Alphas e contenção</h3><pre><code>\begin{essencediagram}
-  \EssenceAlpha[at={(0,0)}]{req}{Requirements}
-  \EssenceAlpha[at={(6,0)}]{sys}{Software System}
+  \EssenceAlpha[at={(0,0)},area=solution]{req}{Requirements}
+  \EssenceAlpha[at={(7,0)},area=solution]{sys}{Software System}
   \EssenceContains[route=straight]{req.east}{sys.west}{1..*}
   \EssenceState[at={(-3,-3.2)}]{a}{Conceived}
-  \EssenceState[at={(0,-3.2)}]{b}{Bounded}
-  \EssenceState[at={(3,-3.2)}]{c}{Coherent}
+  \EssenceState[at={(0.2,-3.2)}]{b}{Bounded}
+  \EssenceState[at={(3.4,-3.2)}]{c}{Coherent}
   \EssenceSuccessor{a}{b}  \EssenceSuccessor{b}{c}
 \end{essencediagram}</code></pre>
 <img src="../ex-alpha.png" alt="Duas alfas, Requirements e Software System, ligadas por contenção, com estados Conceived, Bounded e Coherent" style="max-width:100%;">
@@ -37,13 +37,37 @@
 \end{essencediagram}</code></pre>
 <img src="../ex-activity.png" alt="Espaço de atividade Specify the Software, atividade Sprint Retrospective, produto de trabalho Iteration Plan e competência Analysis" style="max-width:100%;">
 
+<h3>O kernel: alphas por área</h3><pre><code>\begin{essencediagram}
+  \EssenceAlpha[at={(0,0)},area=customer]{opp}{Opportunity}
+  \EssenceAlpha[at={(10,0)},area=customer]{stk}{Stakeholders}
+  \EssenceAlpha[at={(0,-3.6)},area=solution]{req}{Requirements}
+  \EssenceAlpha[at={(10,-3.6)},area=solution]{sys}{Software System}
+  \EssenceAlpha[at={(0,-7.2)},area=endeavor]{wrk}{Work}
+  \EssenceAlpha[at={(10,-7.2)},area=endeavor]{tem}{Team}
+  \EssenceAlpha[at={(5,-9.6)},area=endeavor]{wow}{Way of Working}
+  \EssenceArea[area=customer]{ca}{Customer}{(opp)(stk)}
+  \EssenceArea[area=solution]{sa}{Solution}{(req)(sys)}
+  \EssenceArea[area=endeavor]{ea}{Endeavor}{(wrk)(tem)(wow)}
+  \EssenceDepends[route=straight,label pos=n]{stk}{opp}{provides}
+  \EssenceDepends[route=straight,label pos=e]{opp}{req}{focuses}
+  \EssenceDepends[route=straight,label pos=nw,label at=.45]{stk}{req}{demand}
+  \EssenceDepends[route=straight,label pos=n]{sys}{req}{fulfils}
+  \EssenceDepends[route=straight,label pos=e]{req}{wrk}{limits and constrains}
+  \EssenceDepends[route=straight,label pos=nw,label at=.45]{wrk}{sys}{updates}
+  \EssenceDepends[route=straight,label pos=n]{tem}{wrk}{performs and plans}
+  \EssenceDepends[route=straight,label pos=e]{tem}{sys}{produces}
+  \EssenceDepends[route=straight,label pos=s]{wow}{wrk}{guides}
+  \EssenceDepends[route=straight,label pos=s]{tem}{wow}{applies}
+\end{essencediagram}</code></pre>
+<img src="ex-kernel.png" alt="Os sete alphas do kernel nas áreas Cliente, Solução e Empreendimento" style="max-width:100%;">
+
 <h3>Cartão de estado imprimível</h3><pre><code>\EssenceStateCard{Requirements}{Bounded}{2/6}{
   \EssenceCheckpoint{Scope agreed}
   \EssenceCheckpoint{Stakeholders identified}}</code></pre>
 <img src="../ex-card.png" alt="Cartão de estado de Requirements no estado Bounded, 2 de 6, com dois itens de checklist" style="max-width:100%;">
 </div></section>
 <section class="alt" id="commands"><div class="wrap"><h2>Comandos</h2><table><thead><tr><th>Comando</th><th>Forma</th></tr></thead><tbody>
-<tr><td><code>\EssenceAlpha[opts]{id}{nome}</code></td><td>Triângulo, nome abaixo</td></tr>
+<tr><td><code>\EssenceAlpha[opts]{id}{nome}</code></td><td>Retângulo, nome dentro, colorido pela área</td></tr>
 <tr><td><code>\EssenceWorkProduct[opts]{id}{nome}</code></td><td>Página com canto superior esquerdo cortado</td></tr>
 <tr><td><code>\EssenceActivity[opts]{id}{nome}</code></td><td>Pentágono apontando à direita</td></tr>
 <tr><td><code>\EssenceActivitySpace[opts]{id}{nome}</code></td><td>Mesmo pentágono, tracejado</td></tr>
