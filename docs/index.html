@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ModelTeX-essence — Essence</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
   <header class="site-header"><div class="wrap nav"><a class="nav-brand" href="./"><img src="favicon.svg" alt=""><span>ModelTeX<span class="suffix">-essence</span></span></a><nav class="nav-links"><a href="#overview">Overview</a><a href="#examples">Examples</a><a href="#commands">Commands</a><a href="#install">Installation</a><a href="#scope">Scope</a><a class="nav-hub" href="https://github.com/xexeo/ModelTeX">ModelTeX hub ↗</a><a href="https://github.com/xexeo/ModelTeX-essence">GitHub ↗</a><span class="lang-switch"><a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a><a href="pt/"><span class="flag flag-br"></span>PT-BR</a></span></nav></div></header>
-<main><section class="hero"><div class="wrap"><img class="hero-logo" src="logo.svg" alt="ModelTeX-essence"><h1>Essence</h1><p class="lead">Alphas, work products, activities, activity spaces, competencies, states, practices and printable state cards.</p><p>v0.2.0 · LaTeX / TikZ · pdfLaTeX and LuaLaTeX · LPPL 1.3c</p><div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-essence">Source ↗</a><a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX">ModelTeX hub ↗</a></div></div></section>
-<section class="alt" id="overview"><div class="wrap"><h2>Overview</h2><p>Essence diagrams in LaTeX, drawn following the notation of OMG Essence 1.2, clause 9. Use the concise commands inside <code>essencediagram</code>, or the underlying TikZ styles (<code>essence alpha</code>, <code>essence state</code>, <code>essence containment</code> and the others).</p><pre><code>\usepackage{modeltex-essence}
+<main><section class="hero"><div class="wrap"><img class="hero-logo" src="logo.svg" alt="ModelTeX-essence"><h1>Essence</h1><p class="lead">Complete OMG Essence 2.0 Beta 1 graphical syntax: alphas, kernels, states, work products, levels of detail, practices, activity spaces, activities, competencies, patterns, and printable state cards.</p><p>v1.0.0 · OMG Essence 2.0 Beta 1 · OMG DD 1.1 · pdfLaTeX and LuaLaTeX · LPPL 1.3c</p><div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-essence">Source ↗</a><a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX">ModelTeX hub ↗</a></div></div></section>
+<section class="alt" id="overview"><div class="wrap"><h2>Overview</h2><p>Essence diagrams in LaTeX, drawn with native PGF shapes following the official notation of OMG Essence 2.0 Beta 1, Section 9.7, and built on the OMG DD 1.1 architecture of <code>modeltex-base</code>.</p><pre><code>\usepackage{modeltex-essence}
 \begin{essencediagram}
   \EssenceAlpha[at={(0,0)}]{req}{Requirements}
   \EssenceWorkProduct[right=18mm of req]{spec}{Specification}
@@ -15,6 +15,21 @@
  \EssenceCheckpoint{Scope agreed}
  \EssenceCheckpoint{Stakeholders identified}}</code></pre></div></section>
 <section id="examples"><div class="wrap"><h2>Examples</h2>
+<h3>All OMG Essence 2.0 Beta 1 symbols (Views 1–4)</h3>
+<img src="ex-symbols.png" alt="Complete OMG Essence 2.0 Beta 1 symbols across Views 1 to 4" style="max-width:100%;">
+
+<h3>Pure black-and-white (<code>monochrome</code>)</h3><pre><code>\begin{essencediagram}[monochrome]
+  \EssenceAlpha[at={(0,0)},area=solution]{sys}{System}
+  \EssenceWorkProduct[at={(4.4,0)}]{wp}{Build}
+  \EssenceActivitySpace[at={(0,-2.4)}]{as}{Implement}
+  \EssenceActivity[at={(4.4,-2.4)}]{ac}{Code}
+  \EssenceCompetency[at={(8.2,-2.4)}]{co}{Development}
+  \EssenceManifest{sys.east}{wp.west}{1..*}
+  \EssencePartOf{as.east}{ac.west}{}
+  \EssenceActivityFlow{ac.east}{co.west}{}
+\end{essencediagram}</code></pre>
+<img src="ex-monochrome.png" alt="Pure black-and-white OMG Essence 2.0 diagram" style="max-width:100%;">
+
 <h3>Alphas and containment</h3><pre><code>\begin{essencediagram}
   \EssenceAlpha[at={(0,0)},area=solution]{req}{Requirements}
   \EssenceAlpha[at={(7,0)},area=solution]{sys}{Software System}
@@ -67,23 +82,31 @@
 <img src="ex-card.png" alt="State card for Requirements in state Bounded, 2 of 6, with two checklist items" style="max-width:100%;">
 </div></section>
 <section class="alt" id="commands"><div class="wrap"><h2>Commands</h2><table><thead><tr><th>Command</th><th>Shape</th></tr></thead><tbody>
-<tr><td><code>\EssenceAlpha[opts]{id}{name}</code></td><td>Rectangle, name inside, coloured by area</td></tr>
-<tr><td><code>\EssenceWorkProduct[opts]{id}{name}</code></td><td>Page with cut upper-left corner</td></tr>
-<tr><td><code>\EssenceActivity[opts]{id}{name}</code></td><td>Pentagon pointing right</td></tr>
-<tr><td><code>\EssenceActivitySpace[opts]{id}{name}</code></td><td>Same pentagon, dashed</td></tr>
-<tr><td><code>\EssenceCompetency[opts]{id}{name}</code></td><td>Circle with a person, name below</td></tr>
-<tr><td><code>\EssenceState[opts]{id}{name}</code></td><td>Rounded rectangle</td></tr>
-<tr><td><code>\EssencePractice[opts]{id}{name}</code></td><td>Hexagon</td></tr>
-<tr><td><code>\EssenceContains{a}{b}{mult}</code></td><td>Line with filled diamond at the super-alpha end</td></tr>
-<tr><td><code>\EssenceSuccessor{a}{b}</code></td><td>Arrow</td></tr>
-<tr><td><code>\EssenceAssociation{a}{b}{label}</code></td><td>Line</td></tr>
-<tr><td><code>\EssenceDepends{a}{b}{label}</code></td><td>Dashed line</td></tr>
-<tr><td><code>\EssenceStateCard[width]{alpha}{state}{order}{checklist}</code></td><td>Printable card with header, checklist and footer</td></tr>
+<tr><td><code>\EssenceAlpha[opts]{id}{name}</code></td><td>Greek α-shape, name inside, coloured by area (9.7.4.1)</td></tr>
+<tr><td><code>\EssenceKernel[opts]{id}{name}</code></td><td>Pointed-top hexagon containing a cogwheel (9.7.4.3)</td></tr>
+<tr><td><code>\EssenceState[opts]{id}{name}</code></td><td>Rounded rectangle (9.7.4.4)</td></tr>
+<tr><td><code>\EssenceWorkProduct[opts]{id}{name}</code></td><td>Rectangle with cut upper-left corner (9.7.5.1)</td></tr>
+<tr><td><code>\EssenceLevelOfDetail[opts]{id}{name}</code></td><td>Inverted trapezoid; dashed when beyond sufficient (9.7.5.4)</td></tr>
+<tr><td><code>\EssencePractice[opts]{id}{name}</code></td><td>Pointed-top hexagon (9.7.5.6)</td></tr>
+<tr><td><code>\EssenceActivity[opts]{id}{name}</code></td><td>Solid right-pointing pentagon (9.7.6.1)</td></tr>
+<tr><td><code>\EssenceActivitySpace[opts]{id}{name}</code></td><td>Dashed right-pointing pentagon (9.7.6.2)</td></tr>
+<tr><td><code>\EssenceCompetency[opts]{id}{name}</code></td><td>5-pointed star, name below (9.7.6.5)</td></tr>
+<tr><td><code>\EssenceCompetencyLevel[opts]{id}{name}{n}</code></td><td>Rectangle with 5-point star level badge (9.7.6.6)</td></tr>
+<tr><td><code>\EssencePattern[opts]{id}{name}</code></td><td>Interlocking L-shapes rectangle, optional <code>kind=</code> (9.7.7.1)</td></tr>
+<tr><td><code>\EssencePatternAssoc[opts]{id}{name}</code></td><td>Circle connecting associated pattern elements (9.7.7.2)</td></tr>
+<tr><td><code>\EssenceContains</code> / <code>\EssenceManifest</code> / <code>\EssencePartOf</code></td><td>Solid line with filled diamond at container end</td></tr>
+<tr><td><code>\EssenceSuccessor{a}{b}</code></td><td>Solid line with open arrowhead (State &amp; LoD successor)</td></tr>
+<tr><td><code>\EssenceActivityFlow{a}{b}{kind}</code></td><td>Solid line with filled triangular arrowhead (9.7.6.4)</td></tr>
+<tr><td><code>\EssenceAssociation{a}{b}{label}</code></td><td>Solid association line (9.7.4.2)</td></tr>
+<tr><td><code>\EssencePatternOwns{pat}{assoc}</code></td><td>Filled diamond from owning Pattern to Pattern Association</td></tr>
+<tr><td><code>\EssenceDepends{a}{b}{label}</code></td><td>Dashed open-arrow dependency</td></tr>
+<tr><td><code>\EssenceArea[opts]{id}{title}{fit}</code></td><td>Kernel Area of Concern background band</td></tr>
+<tr><td><code>\EssenceStateCard[width]{alpha}{state}{order}{checklist}</code></td><td>Printable Alpha State Detail Card (9.7.4.7.5)</td></tr>
 <tr><td><code>\EssenceCheckpoint{text}</code></td><td>Checklist item inside a state card</td></tr>
 </tbody></table></div></section>
 <section id="install"><div class="wrap"><h2>Installation</h2><p>Requires <a href="https://github.com/xexeo/ModelTeX-base">modeltex-base</a>. Engines: pdfLaTeX and LuaLaTeX.</p><pre><code>pdflatex modeltex-essence.ins
 pdflatex modeltex-essence.dtx
-pdflatex examples/demo.tex</code></pre><p><a href="manual.pdf">PDF manual</a> · <a href="demo.pdf">Example PDF</a></p></div></section><section class="alt" id="scope"><div class="wrap"><h2>Scope</h2><p>Symbols follow the notation of Essence 1.2, clause 9. The kernel catalogue, interchange and advanced card layouts remain planned.</p><p><a href="https://www.omg.org/spec/Essence/1.2">OMG Essence 1.2, clause 9 ↗</a></p></div></section></main><footer><div class="wrap">Geraldo Xexéo · COPPE/UFRJ · ModelTeX</div></footer>
+pdflatex modeltex-essence-tests.tex</code></pre><p><a href="manual.pdf">PDF manual</a> · <a href="demo.pdf">Example PDF</a></p></div></section><section class="alt" id="scope"><div class="wrap"><h2>Scope</h2><p>Implements all graphical symbols of OMG Essence 2.0 Beta 1, Section 9.7 (Views 1–4) with native PGF shapes, OMG DD 1.1 validation, and pure black-and-white <code>monochrome</code> output.</p><p><a href="https://www.omg.org/spec/Essence/2.0/Beta1/PDF">OMG Essence 2.0 Beta 1 PDF ↗</a></p></div></section></main><footer><div class="wrap">Geraldo Xexéo · COPPE/UFRJ · ModelTeX</div></footer>
   <script src="https://xexeo.github.io/assets/header.js" defer></script>
   <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
   <script src="https://xexeo.github.io/assets/footer.js" defer></script>
